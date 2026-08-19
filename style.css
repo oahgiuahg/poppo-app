@@ -1,0 +1,348 @@
+/* てつづき鳥のポッポ スタイルシート */
+/* ステップ4: スマホ対応＆親しみやすいデザインの実装 */
+
+:root {
+  --primary-color: #ff9800;       /* 元気なポッポオレンジ */
+  --primary-light: #fff3e0;       /* 背景用うすいオレンジ */
+  --primary-dark: #f57c00;        /* 濃いオレンジ */
+  --accent-color: #4caf50;        /* 安心のグリーン */
+  --bg-color: #fcfbf7;            /* やさしいオフホワイト */
+  --card-bg: #ffffff;             /* カード背景の白 */
+  --text-main: #333333;           /* メイン文字色 */
+  --text-sub: #666666;            /* 補足の文字色 */
+  --border-color: #e0e0e0;        /* 薄い境界線 */
+  --checked-bg: #f5f5f5;          /* 完了項目の背景色 */
+  --checked-text: #9e9e9e;        /* 完了項目の文字色 */
+  --radius: 12px;                 /* 丸み */
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.06); /* やわらかい影 */
+}
+
+/* 全体のリセットと基本設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+/* スマホ幅に最適化された中央コンテナ */
+.container {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ヘッダーエリア */
+.header {
+  background: linear-gradient(135deg, #ffe082, #ffb74d);
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.character-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.character-icon {
+  font-size: 2.5rem;
+  background-color: #ffffff;
+  border-radius: 50%;
+  padding: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.app-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #5d4037;
+  margin-bottom: 2px;
+}
+
+.greeting-message {
+  font-size: 0.85rem;
+  color: #5d4037;
+  font-weight: 500;
+}
+
+/* 設定カード */
+.settings-card {
+  background-color: var(--card-bg);
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+.section-title {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: #5d4037;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: var(--primary-color);
+}
+
+/* ボタン共通 */
+.btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+/* イベント切り替えタブ */
+.event-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.tab-btn {
+  padding: 10px 8px;
+  background-color: #ffffff;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.tab-btn.active {
+  background-color: var(--primary-light);
+  border-color: var(--primary-color);
+  color: var(--primary-dark);
+  box-shadow: var(--shadow);
+}
+
+/* 手続きリストエリア */
+.list-section {
+  background-color: var(--card-bg);
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+.list-header-title {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary-light);
+  color: #5d4037;
+}
+
+.procedures-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.loading-text {
+  text-align: center;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+  padding: 20px;
+}
+
+/* 地域限定お得情報バナー */
+.local-benefit-banner {
+  background: linear-gradient(135deg, #fff9c4, #ffe082);
+  border: 1.5px solid #ffd54f;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(255, 193, 7, 0.2);
+}
+
+.benefit-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.benefit-content {
+  flex: 1;
+}
+
+.benefit-title {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #e65100;
+  margin-bottom: 2px;
+}
+
+.benefit-text {
+  font-size: 0.8rem;
+  color: #5d4037;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.benefit-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #ffffff;
+  color: #e65100;
+  border: 1px solid #ffd54f;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s;
+}
+
+.benefit-link-btn:hover {
+  background-color: #fff3e0;
+  border-color: #ffb74d;
+  color: #bf360c;
+}
+
+/* 手続きカード */
+.procedure-card {
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.procedure-card:hover {
+  border-color: #ffb74d;
+}
+
+/* チェックボックス */
+.card-checkbox {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.card-content {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+.card-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #e65100;
+  background-color: #ffe0b2;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  line-height: 1.4;
+}
+
+/* 完了（チェック済み）カードのスタイル */
+.procedure-card.completed {
+  background-color: var(--checked-bg);
+  border-color: #e0e0e0;
+}
+
+.procedure-card.completed .card-title {
+  text-decoration: line-through;
+  color: var(--checked-text);
+}
+
+.procedure-card.completed .card-badge {
+  background-color: #e0e0e0;
+  color: #9e9e9e;
+}
+
+.procedure-card.completed .card-desc {
+  color: var(--checked-text);
+}
+
+/* フッター */
+.footer {
+  text-align: center;
+  padding: 8px;
+}
+
+.notice-text {
+  font-size: 0.75rem;
+  color: var(--text-sub);
+  line-height: 1.4;
+}

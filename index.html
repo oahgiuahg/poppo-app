@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>てつづき鳥のポッポ - ライフイベント手続きナビ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- ヘッダーエリア -->
+    <header class="header">
+      <div class="character-box">
+        <span class="character-icon">🐦</span>
+        <div class="character-text">
+          <h1 class="app-title">てつづき鳥のポッポ</h1>
+          <p class="greeting-message" id="greetingMessage">こんにちは！手続きを案内するよ！</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 初期設定（ニックネーム・地域）エリア -->
+    <section class="settings-card">
+      <h2 class="section-title">👤 あなたの設定</h2>
+      <div class="form-group">
+        <label for="nicknameInput">ニックネーム</label>
+        <input type="text" id="nicknameInput" placeholder="例：ポッポさん">
+      </div>
+      <div class="form-group">
+        <label for="cityInput">住んでいる市区町村</label>
+        <input type="text" id="cityInput" placeholder="例：東京都新宿区">
+      </div>
+      <button id="saveSettingsBtn" class="btn btn-primary">設定を保存する</button>
+    </section>
+
+    <!-- イベント切り替えタブ -->
+    <nav class="event-tabs">
+      <button class="tab-btn active" id="tabMarriage" data-event="marriage">
+        💍 結婚
+      </button>
+      <button class="tab-btn" id="tabBirth" data-event="birth">
+        👶 出産
+      </button>
+      <button class="tab-btn" id="tabMoving" data-event="moving">
+        📦 引っ越し
+      </button>
+      <button class="tab-btn" id="tabAdult" data-event="adult">
+        🎉 成人
+      </button>
+      <button class="tab-btn" id="tabSchool" data-event="school">
+        🎒 進学
+      </button>
+    </nav>
+
+    <!-- 手続きチェックリスト表示エリア -->
+    <main class="list-section">
+      <h2 class="list-header-title" id="listHeaderTitle">💍 結婚のやることチェック表</h2>
+      <div class="procedures-list" id="proceduresList">
+        <!-- ステップ5のJavaScriptで手続きカードがここに表示されます -->
+        <p class="loading-text">データを読み込んでいます...</p>
+      </div>
+    </main>
+
+    <!-- 注意事項（スコープ外の明記） -->
+    <footer class="footer">
+      <p class="notice-text">※手続きの詳しいルールや金額は自治体によって異なる場合があります。必ずお住まいの自治体窓口でも最終確認してください。</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
